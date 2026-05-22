@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>[AWTK 2026] Agentforce Contact Center POC 신청</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Salesforce Sans', 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #0176D3 0%, #032D60 100%);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 700px;
+            width: 100%;
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #0176D3 0%, #0B5CAB 100%);
+            padding: 40px 40px 30px;
+            color: white;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            line-height: 1.3;
+        }
+        
+        .header p {
+            font-size: 16px;
+            opacity: 0.95;
+            line-height: 1.5;
+        }
+        
+        .form-content {
+            padding: 40px;
+        }
+        
+        .form-group {
+            margin-bottom: 28px;
+        }
+        
+        .form-group label {
+            display: block;
+            font-size: 15px;
+            font-weight: 600;
+            color: #032D60;
+            margin-bottom: 8px;
+        }
+        
+        .required {
+            color: #E02E2E;
+            margin-left: 4px;
+        }
+        
+        .form-group input[type="text"],
+        .form-group input[type="email"],
+        .form-group input[type="tel"],
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #D8DDE6;
+            border-radius: 8px;
+            font-size: 15px;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #0176D3;
+            box-shadow: 0 0 0 3px rgba(1, 118, 211, 0.1);
+        }
+        
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+        
+        .help-text {
+            font-size: 13px;
+            color: #706E6B;
+            margin-top: 6px;
+        }
+        
+        .checkbox-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        .checkbox-item {
+            display: flex;
+            align-items: flex-start;
+        }
+        
+        .checkbox-item input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            margin-right: 10px;
+            margin-top: 2px;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+        
+        .checkbox-item label {
+            font-weight: 400;
+            color: #3E3E3C;
+            cursor: pointer;
+            line-height: 1.4;
+        }
+        
+        .radio-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        .radio-item {
+            display: flex;
+            align-items: center;
+        }
+        
+        .radio-item input[type="radio"] {
+            width: 18px;
+            height: 18px;
+            margin-right: 10px;
+            cursor: pointer;
+        }
+        
+        .radio-item label {
+            font-weight: 400;
+            color: #3E3E3C;
+            cursor: pointer;
+        }
+        
+        .submit-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #0176D3 0%, #0B5CAB 100%);
+            color: white;
+            border: none;
+            padding: 16px 32px;
+            font-size: 16px;
+            font-weight: 700;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(1, 118, 211, 0.4);
+        }
+        
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+        
+        .success-message {
+            display: none;
+            background: #4bca81;
+            color: white;
+            padding: 30px;
+            text-align: center;
+            border-radius: 12px;
+            margin: 20px;
+        }
+        
+        .success-message h2 {
+            font-size: 24px;
+            margin-bottom: 12px;
+        }
+        
+        .success-message p {
+            font-size: 16px;
+            line-height: 1.6;
+        }
+        
+        @media (max-width: 600px) {
+            .header {
+                padding: 30px 20px 20px;
+            }
+            
+            .header h1 {
+                font-size: 22px;
+            }
+            
+            .form-content {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>[AWTK 2026]<br>Agentforce Contact Center<br>POC 신청</h1>
+            <p>Agentforce World Tour Korea 2026에 참석해주셔서 감사합니다.<br>
+            Agentforce Contact Center POC를 신청하시면, 담당 AE가 1개월 내 연락드립니다.</p>
+        </div>
+        
+        <form id="pocForm" class="form-content">
+            <!-- 회사명 -->
+            <div class="form-group">
+                <label>회사명 <span class="required">*</span></label>
+                <input type="text" name="company" required>
+            </div>
+            
+            <!-- 담당자명 -->
+            <div class="form-group">
+                <label>담당자명 <span class="required">*</span></label>
+                <input type="text" name="name" required>
+            </div>
+            
+            <!-- 직책 -->
+            <div class="form-group">
+                <label>직책</label>
+                <input type="text" name="position">
+            </div>
+            
+            <!-- 이메일 -->
+            <div class="form-group">
+                <label>이메일 <span class="required">*</span></label>
+                <input type="email" name="email" required>
+            </div>
+            
+            <!-- 전화번호 -->
+            <div class="form-group">
+                <label>전화번호 <span class="required">*</span></label>
+                <input type="tel" name="phone" required>
+            </div>
+            
+            <!-- 관심 영역 -->
+            <div class="form-group">
+                <label>관심 있는 영역 (복수 선택 가능)</label>
+                <div class="checkbox-group">
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="interest1" name="interest" value="AI 에이전트 자동 응대">
+                        <label for="interest1">AI 에이전트 자동 응대 (24/7 셀프서비스)</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="interest2" name="interest" value="옴니채널 통합">
+                        <label for="interest2">옴니채널 통합 (카카오/전화/이메일/SMS 통합)</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="interest3" name="interest" value="통합 지식 관리">
+                        <label for="interest3">통합 지식 관리 (상담KMS·챗봇·AI 단일 관리)</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="interest4" name="interest" value="상담원 AI 어시스트">
+                        <label for="interest4">상담원 AI 어시스트 (실시간 답변 추천)</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="interest5" name="interest" value="통합 대시보드/리포트">
+                        <label for="interest5">통합 대시보드/리포트 (AI+상담원 성과 한눈에)</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="interest6" name="interest" value="기타">
+                        <label for="interest6">기타</label>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 현재 시스템 -->
+            <div class="form-group">
+                <label>현재 사용 중인 콜센터 시스템</label>
+                <input type="text" name="current_system" placeholder="예: 제네시스, 나이스, 자체 개발 등">
+            </div>
+            
+            <!-- 상담사 규모 -->
+            <div class="form-group">
+                <label>예상 상담사 규모</label>
+                <div class="radio-group">
+                    <div class="radio-item">
+                        <input type="radio" id="size1" name="agent_size" value="10명 미만">
+                        <label for="size1">10명 미만</label>
+                    </div>
+                    <div class="radio-item">
+                        <input type="radio" id="size2" name="agent_size" value="10-50명">
+                        <label for="size2">10-50명</label>
+                    </div>
+                    <div class="radio-item">
+                        <input type="radio" id="size3" name="agent_size" value="50-100명">
+                        <label for="size3">50-100명</label>
+                    </div>
+                    <div class="radio-item">
+                        <input type="radio" id="size4" name="agent_size" value="100명 이상">
+                        <label for="size4">100명 이상</label>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- POC 희망 시기 -->
+            <div class="form-group">
+                <label>POC 희망 시기</label>
+                <div class="radio-group">
+                    <div class="radio-item">
+                        <input type="radio" id="timing1" name="poc_timing" value="즉시 (1주일 내)">
+                        <label for="timing1">즉시 (1주일 내)</label>
+                    </div>
+                    <div class="radio-item">
+                        <input type="radio" id="timing2" name="poc_timing" value="1개월 내">
+                        <label for="timing2">1개월 내</label>
+                    </div>
+                    <div class="radio-item">
+                        <input type="radio" id="timing3" name="poc_timing" value="3개월 내">
+                        <label for="timing3">3개월 내</label>
+                    </div>
+                    <div class="radio-item">
+                        <input type="radio" id="timing4" name="poc_timing" value="검토 중">
+                        <label for="timing4">검토 중</label>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 추가 문의사항 -->
+            <div class="form-group">
+                <label>추가 문의사항</label>
+                <textarea name="additional_comments" rows="4"></textarea>
+            </div>
+            
+            <button type="submit" class="submit-btn">POC 신청하기</button>
+        </form>
+        
+        <div id="successMessage" class="success-message">
+            <h2>✅ 신청이 완료되었습니다!</h2>
+            <p>담당 AE 최석원(seokwon.choi@salesforce.com)이<br>
+            영업일 기준 2일 내 연락드립니다.</p>
+            <p style="margin-top: 20px; font-weight: 600;">감사합니다.<br>
+            Salesforce Korea Service Cloud Team</p>
+        </div>
+    </div>
+    
+    <script>
+        document.getElementById('pocForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // 폼 데이터 수집
+            const formData = new FormData(this);
+            const data = {};
+            
+            // 체크박스 처리
+            const interests = [];
+            document.querySelectorAll('input[name="interest"]:checked').forEach(cb => {
+                interests.push(cb.value);
+            });
+            
+            // 데이터 정리
+            data.company = formData.get('company');
+            data.name = formData.get('name');
+            data.position = formData.get('position');
+            data.email = formData.get('email');
+            data.phone = formData.get('phone');
+            data.interests = interests.join(', ');
+            data.current_system = formData.get('current_system');
+            data.agent_size = formData.get('agent_size');
+            data.poc_timing = formData.get('poc_timing');
+            data.additional_comments = formData.get('additional_comments');
+            
+            // 이메일 본문 생성
+            const emailBody = `
+[AWTK 2026] Agentforce Contact Center POC 신청
+
+회사명: ${data.company}
+담당자명: ${data.name}
+직책: ${data.position || '-'}
+이메일: ${data.email}
+전화번호: ${data.phone}
+
+관심 영역:
+${data.interests || '-'}
+
+현재 사용 중인 시스템: ${data.current_system || '-'}
+예상 상담사 규모: ${data.agent_size || '-'}
+POC 희망 시기: ${data.poc_timing || '-'}
+
+추가 문의사항:
+${data.additional_comments || '-'}
+            `.trim();
+            
+            // mailto 링크 생성
+            const mailtoLink = `mailto:seokwon.choi@salesforce.com?subject=[AWTK 2026] POC 신청 - ${data.company} ${data.name}&body=${encodeURIComponent(emailBody)}`;
+            
+            // 이메일 클라이언트 열기
+            window.location.href = mailtoLink;
+            
+            // 성공 메시지 표시
+            setTimeout(() => {
+                document.querySelector('.form-content').style.display = 'none';
+                document.getElementById('successMessage').style.display = 'block';
+            }, 500);
+        });
+    </script>
+</body>
+</html>
